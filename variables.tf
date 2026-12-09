@@ -10,6 +10,11 @@ Required:
 Optional:
     - name
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     record = list(object({
       exchange   = string
       preference = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

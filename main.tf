@@ -13,5 +13,15 @@ resource "azurerm_private_dns_mx_record" "private_dns_mx_records" {
       preference = record.value.preference
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
